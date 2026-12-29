@@ -1,7 +1,9 @@
-﻿venv/
+venv/
 __pycache__/
 *.pyc
 db.sqlite3
 .env
 media/*
 !media/.gitkeep
+firebase-credentials.json
+*-firebase-adminsdk-*.json

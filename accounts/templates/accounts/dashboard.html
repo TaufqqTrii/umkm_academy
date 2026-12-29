@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load humanize %}
 {% block title %}Dashboard Profil UMKM — UMKM Academy{% endblock %}
 
 {% block content %}
@@ -28,7 +29,10 @@
           <p class="small bg-light p-2 rounded text-secondary mb-3">{{ profile.deskripsi_singkat }}</p>
         {% endif %}
 
-        <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-sm w-100">Keluar (Logout)</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-outline-danger btn-sm w-100">Keluar (Logout)</button>
+        </form>
       </div>
     </div>
 
@@ -65,7 +69,7 @@
       <div class="card shadow-sm border-0 rounded-4 p-4">
         <div class="d-flex justify-content-between align-items-center mb-3">
           <h4 class="fw-bold mb-0">Upload Produk ke Etalase Galeri</h4>
-          <a href="/gallery/" class="btn btn-outline-primary btn-sm">Lihat Etalase &rarr;</a>
+          <a href="{% url 'gallery_list' %}" class="btn btn-outline-primary btn-sm">Lihat Etalase &rarr;</a>
         </div>
         <form method="POST" enctype="multipart/form-data">
           {% csrf_token %}
@@ -79,7 +83,7 @@
             {% endfor %}
           </div>
           <button type="submit" name="add_product" class="btn btn-success px-4 py-2 fw-semibold">
-            + Tayangkan ke Galeri Produk
+            + Kirim Produk ke Galeri
           </button>
         </form>
 
@@ -95,8 +99,12 @@
                   {% endif %}
                   <div>
                     <div class="fw-bold small">{{ item.name }}</div>
-                    <div class="text-success small fw-semibold">Rp {{ item.price }}</div>
+                    <div class="text-success small fw-semibold">Rp {{ item.price|intcomma }}</div>
                     <span class="badge bg-secondary" style="font-size: 0.7rem;">{{ item.get_category_display }}</span>
+                    {% if item.status == 'approved' %}<span class="badge bg-success" style="font-size: 0.7rem;">Tayang</span>
+                    {% elif item.status == 'pending' %}<span class="badge bg-warning text-dark" style="font-size: 0.7rem;">Menunggu moderasi</span>
+                    {% else %}<span class="badge bg-danger" style="font-size: 0.7rem;">Ditolak</span>{% endif %}
+                    {% if item.moderation_note %}<div class="text-danger small">{{ item.moderation_note }}</div>{% endif %}
                   </div>
                 </div>
               </div>

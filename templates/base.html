@@ -10,17 +10,20 @@
 <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="/">UMKM Academy</a>
+            <a class="navbar-brand fw-bold" href="{% url 'home' %}">UMKM Academy</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
                     <li class="nav-item">
-                        <a class="nav-link" href="/">Beranda & Artikel</a>
+                        <a class="nav-link" href="{% url 'home' %}">Beranda & Artikel</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/gallery/">Galeri Produk</a>
+                        <a class="nav-link" href="{% url 'gallery_list' %}">Galeri Produk</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">Kontak</a>
                     </li>
 
                     {% if user.is_authenticated %}
@@ -29,8 +32,16 @@
                                 Dashboard ({{ user.username }})
                             </a>
                         </li>
+                        {% if user.is_staff %}
                         <li class="nav-item">
-                            <a class="btn btn-danger btn-sm fw-semibold" href="{% url 'logout' %}">Keluar</a>
+                            <a class="btn btn-outline-warning btn-sm fw-semibold" href="/admin/gallery/product/?status__exact=pending">Moderasi</a>
+                        </li>
+                        {% endif %}
+                        <li class="nav-item">
+                            <form method="post" action="{% url 'logout' %}" class="d-inline">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm fw-semibold">Keluar</button>
+                            </form>
                         </li>
                     {% else %}
                         <li class="nav-item ms-lg-2">

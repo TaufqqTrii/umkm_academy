@@ -8,6 +8,7 @@ urlpatterns = [
     path('', include('articles.urls')),
     path('gallery/', include('gallery.urls')),
     path('accounts/', include('accounts.urls')),
+    path('kontak/', include('contact.urls')),
 ]
 
 from django.conf import settings
