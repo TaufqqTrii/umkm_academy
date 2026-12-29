@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -37,7 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.humanize',
     # Aplikasi Tim UMKM Academy
+    'core',
     'articles',
     'gallery',
     'accounts',
@@ -107,9 +110,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'id'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Asia/Jakarta'
 
 USE_I18N = True
 
@@ -139,3 +142,12 @@ MEDIA_ROOT = BASE_DIR / 'media'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGOUT_REDIRECT_URL = 'home'
+
+# --- Moderasi produk (UC10) ---------------------------------------------------
+# True  : produk unggahan pelaku UMKM menunggu persetujuan admin sebelum tayang.
+# False : produk langsung tayang (praktis untuk demo).
+GALLERY_REQUIRE_APPROVAL = os.environ.get('GALLERY_REQUIRE_APPROVAL', '1') == '1'
+
+# --- Firebase (opsional, lihat README) ----------------------------------------
+FIREBASE_ENABLED = os.environ.get('FIREBASE_ENABLED', '0') == '1'
+FIREBASE_CREDENTIALS = os.environ.get('FIREBASE_CREDENTIALS', BASE_DIR / 'firebase-credentials.json')
